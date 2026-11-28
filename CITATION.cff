@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the findings, please cite the preprint."
-title: "The Instability Paradox in Minimum-Disruption Dynamic Rescheduling"
+title: "Auditing Stability Controls in Dynamic Workforce Reassignment"
 type: software
 authors:
   - family-names: Chen
@@ -19,7 +19,7 @@ license: MIT
 # date-released: 2026-XX-XX
 preferred-citation:
   type: article
-  title: "The Instability Paradox in Minimum-Disruption Dynamic Rescheduling"
+  title: "Auditing Stability Controls in Dynamic Workforce Reassignment: Assignment-Only versus Displacement Recovery in Home Healthcare"
   authors:
     - family-names: Chen
       given-names: Teng-Ruei
@@ -30,6 +30,5 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0001-9073-593X"
       affiliation: "Department of Industrial Engineering and Management, National Yang Ming Chiao Tung University, Hsinchu 300, Taiwan; International Master Program of Smart Manufacturing and Applied Information Science, National Chin-Yi University of Technology, Taichung 411, Taiwan; Department of Research and Development, Asia University, Taichung 413, Taiwan"
   year: 2026
-  # journal / arXiv id to be filled once the preprint is posted:
-  # url: "https://arxiv.org/abs/XXXX.XXXXX"
-  notes: "Preprint (V1). arXiv identifier to be added after posting."
+  doi: "10.66977/xsci.2611.0042"
+  notes: "XSci preprint."
