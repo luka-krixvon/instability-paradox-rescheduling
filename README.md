@@ -1,4 +1,4 @@
-# Auditing Stability Controls in Dynamic Workforce Reassignment
+# Auditing Stability Controls in Home-Healthcare Rescheduling
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)
@@ -7,9 +7,9 @@
 ![CPU only](https://img.shields.io/badge/hardware-CPU%20only-lightgrey.svg)
 [![Live demo](https://img.shields.io/badge/demo-live%20on%20GitHub%20Pages-14b8a6.svg)](https://luka-krixvon.github.io/instability-paradox-rescheduling/demo/)
 
-> Companion repository for *Auditing Stability Controls in Dynamic Workforce Reassignment:
-> Assignment-Only versus Displacement Recovery in Home Healthcare* — Teng-Ruei Chen,
-> Chun-Cheng Lin. XSci preprint, DOI
+> Companion repository for *Auditing Stability Controls in Home-Healthcare Rescheduling:
+> An Inert Weight under Assignment-Only Recovery, an NP-Complete Decision under
+> Displacement* — Teng-Ruei Chen, Chun-Cheng Lin. XSci preprint, DOI
 > [10.66977/xsci.2611.0042](https://doi.org/10.66977/xsci.2611.0042).
 > **CPU only** — no GPU, no commercial solver, no LLM, no API key.
 

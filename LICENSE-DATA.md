@@ -9,8 +9,9 @@ record `rho_manifest.csv` beside them. Code in this repository is covered by the
 
 These files are provided **so that the results of one paper can be checked**:
 
-> *Auditing Stability Controls in Dynamic Workforce Reassignment: Assignment-Only versus
-> Displacement Recovery in Home Healthcare* — Teng-Ruei Chen, Chun-Cheng Lin.
+> *Auditing Stability Controls in Home-Healthcare Rescheduling: An Inert Weight under
+> Assignment-Only Recovery, an NP-Complete Decision under Displacement* — Teng-Ruei Chen,
+> Chun-Cheng Lin.
 > DOI [10.66977/xsci.2611.0042](https://doi.org/10.66977/xsci.2611.0042)
 
 You may download them, run the pipeline in `deposit/pipeline/` on them, inspect them, and

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the findings, please cite the preprint."
-title: "Auditing Stability Controls in Dynamic Workforce Reassignment"
+title: "Auditing Stability Controls in Home-Healthcare Rescheduling"
 type: software
 authors:
   - family-names: Chen
@@ -19,7 +19,7 @@ license: MIT
 # date-released: 2026-XX-XX
 preferred-citation:
   type: article
-  title: "Auditing Stability Controls in Dynamic Workforce Reassignment: Assignment-Only versus Displacement Recovery in Home Healthcare"
+  title: "Auditing Stability Controls in Home-Healthcare Rescheduling: An Inert Weight under Assignment-Only Recovery, an NP-Complete Decision under Displacement"
   authors:
     - family-names: Chen
       given-names: Teng-Ruei

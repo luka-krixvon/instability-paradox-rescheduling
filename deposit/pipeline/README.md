@@ -5,8 +5,9 @@ outputs. This directory is the other half: the **model, the scenario family and 
 pipeline**, so you can re-solve the MILPs yourself and produce those stage outputs from
 scratch.
 
-> *Auditing Stability Controls in Dynamic Workforce Reassignment: Assignment-Only versus
-> Displacement Recovery in Home Healthcare* — Teng-Ruei Chen, Chun-Cheng Lin.
+> *Auditing Stability Controls in Home-Healthcare Rescheduling: An Inert Weight under
+> Assignment-Only Recovery, an NP-Complete Decision under Displacement* — Teng-Ruei Chen,
+> Chun-Cheng Lin.
 > XSci preprint, DOI [10.66977/xsci.2611.0042](https://doi.org/10.66977/xsci.2611.0042)
 
 It exists because two of the three reviews of v2 made the same criticism, and it was right:
