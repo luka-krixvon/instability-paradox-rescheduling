@@ -3,8 +3,8 @@
 A zero-dependency, static companion to the paper, deployable as GitHub Pages with no build step.
 
 > **Paper.** Teng-Ruei Chen & Chun-Cheng Lin, *Auditing Stability Controls in Home-Healthcare
-> Rescheduling: An Inert Weight under Assignment-Only Recovery, an NP-Complete Decision
-> under Displacement*, XSci preprint,
+> Rescheduling: An Inert Weight under Full-Service Assignment-Only Recovery, an
+> NP-Complete Decision under Displacement*, XSci preprint,
 > DOI [10.66977/xsci.2611.0042](https://doi.org/10.66977/xsci.2611.0042).
 
 ## The question the demo answers

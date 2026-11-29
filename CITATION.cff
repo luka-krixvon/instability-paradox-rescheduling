@@ -19,7 +19,7 @@ license: MIT
 # date-released: 2026-XX-XX
 preferred-citation:
   type: article
-  title: "Auditing Stability Controls in Home-Healthcare Rescheduling: An Inert Weight under Assignment-Only Recovery, an NP-Complete Decision under Displacement"
+  title: "Auditing Stability Controls in Home-Healthcare Rescheduling: An Inert Weight under Full-Service Assignment-Only Recovery, an NP-Complete Decision under Displacement"
   authors:
     - family-names: Chen
       given-names: Teng-Ruei
