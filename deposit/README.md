@@ -145,6 +145,32 @@ status does not match, it stops rather than emitting a number.
 
 ---
 
+## Derived files
+
+One file sits outside the sealed run because the sealed run did not produce it:
+
+| file | bytes | sha256 | what it is |
+|---|---|---|---|
+| `derived/eps_solve_time_by_disruption.csv` | 17,922 | `d2fbfb33ae76de8c01c87a9b6b9fb3c888b5f6ffcc2c29ccb9a83fc019cf11fd` | one row per disruption, giving the summed solver wall time of the eight-solve endpoint screen and of the whole ε trace |
+
+It is **not** in `SHA256SUMS_RECOVERY_06.txt`, and must not be: that ledger records the sealed
+run's own outputs, and this is a summary computed afterwards from
+`R1/eps_solver_diagnostics.csv`, which the deposit does not ship. It is included because the
+timing percentiles in Section VI-D cannot otherwise be checked. The endpoint-screen column sums
+the rows whose `epsilon_solution_source` is `direct_non_epsilon_solve` — 4,144 rows, eight per
+disruption; the all-rows column sums every R1 diagnostic row for that disruption.
+
+From this one file:
+
+| Section VI-D figure | recomputation |
+|---|---|
+| endpoint screen: median 0.177 s, p95 19.47 s, max 66.59 s | `endpoint_screen_seconds` |
+| with ε tracing: median 0.206 s, p95 154.53 s, max 474.11 s | `all_seconds` |
+| ρ ≤ 0.65 (302 disruptions): median 0.154 s, max 0.948 s | `all_seconds`, filtered |
+| ρ ≥ 0.75 (216 disruptions): median 5.59 s, p95 320.90 s | `all_seconds`, filtered |
+
+Percentiles are linear-interpolated on the sorted values.
+
 ## Two notes on the reported numbers
 
 **162.12 vs 161.11 is not an arithmetic error.** `A2_cost_of_stability` is 162.115764514 min.
