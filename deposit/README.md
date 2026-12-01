@@ -49,6 +49,7 @@ what can be released.
 |---|---:|---|
 | `code/build_formal_results.py` | 21,878 | the entry point; turns the stage outputs into the paper's tables, figures and `\Formal*` macros |
 | `code/figstyle.py` | 9,983 | the figure style it imports; must sit beside it. Needed only for the two figures |
+| `code/verify_cost_of_stability.py` | 10,033 | recomputes the Section VI cost-of-stability figures and the 162.12 / 161.10 reconciliation from the stage outputs; fails closed |
 | `run/SHA256SUMS_RECOVERY_06.txt` | 20,075 | run-wide ledger (184 lines); contains all eight digests below |
 | `run/receipts/RECOVERY_06_SEAL_REPORT.json` | 26,511 | seal report for the run; `verdict: PASS` |
 | `run/results/R1/eps_range.csv` | 144,726 | per-disruption inventory (ρ, seed, absent worker, `U_common`, placeability) |
@@ -134,7 +135,20 @@ python3 code/build_formal_results.py --results-root run/results --output-dir out
 }
 ```
 
-**5 — compare against the published artifacts.** `out/generated/` holds
+**5 — recompute the Section VI cost-of-stability figures and their reconciliation:**
+
+```sh
+python3 code/verify_cost_of_stability.py --results-root run/results
+```
+
+This is the check a digest cannot stand in for: it recomputes 162.115764514 and
+161.101914336 from the deposited per-scenario table, derives the 1.013850177 residual,
+and shows that residual is A1's own overtime change — first by the per-scenario identity,
+then independently from the disruption-level `e4_raw.csv`. It prints the deviation of each
+recomputed value from the published one and exits non-zero on any mismatch. See
+[Two notes on the reported numbers](#two-notes-on-the-reported-numbers) for the algebra.
+
+**6 — compare against the published artifacts.** `out/generated/` holds
 `formal_results_summary.json`, `table_structural_by_rho_rows.tex` (Table I),
 `table_cost_stability_rows.tex` (Table II) and `formal_result_macros.tex` (the inline
 `\Formal*` numbers). `out/figures/` holds `fig2_scope_responsiveness` and
@@ -176,9 +190,42 @@ Percentiles are linear-interpolated on the sorted values.
 **162.12 vs 161.11 is not an arithmetic error.** `A2_cost_of_stability` is 162.115764514 min.
 `delta_overtime_A2_minus_A1` is −783.875711355 at w₄ = 0 and −622.773797019 at w₄ = 100; the
 difference of those differences is 161.101914336. The residual 1.013850177 min is **A1's own**
-overtime change over the same weight range, concentrated in positive-U scenarios at ρ = 0.75,
-0.85 and 0.95, with a largest single-scenario contribution of +10.53 min. Re-aggregating
-`r5_scenario_effects.csv` with equal weight per ρ stratum reproduces all three figures.
+overtime change over the same weight range.
+
+Run `code/verify_cost_of_stability.py` (step 5 above) to recompute all of it. The aggregation
+is the one recorded in `r5_bootstrap.csv` as `rho_weighting = equal_weight`: average over the
+five seeds inside each ρ stratum, then average those six stratum means, so every ρ counts once
+regardless of how many disruptions it holds.
+
+Why the residual is A1's. Per scenario *s*, writing A1(w) and A2(w) for the mean per-disruption
+overtime at weight w:
+
+```
+cost_s                 = A2(100) − A2(0)
+delta_overtime_s(w)    = A2(w)   − A1(w)
+
+cost_s − [delta_s(100) − delta_s(0)]
+    = [A2(100) − A2(0)] − [(A2(100) − A1(100)) − (A2(0) − A1(0))]
+    = A1(100) − A1(0)
+```
+
+so the gap between the two reported figures is, identically, A1's own overtime change. The
+script evaluates that identity and then confirms it a second way, reading A1's overtime
+straight out of `R1b/e4_raw.csv` without touching the R5 tables at all. Both routes agree
+with the 1.013850177 residual.
+
+It is concentrated where A1 stops being weight-inert: 498 of the 518 disruptions show no A1
+overtime movement at all, and the 20 that do sit entirely at ρ = 0.75 (3), 0.85 (12) and
+0.95 (5). Stratum means are 0.829808, 3.536410 and 1.716883 min; the largest single scenario
+(ρ = 0.85, seed 2) contributes +10.533333 min.
+
+A note on the last digit. Both R5 tables store 12 significant digits, while the published
+point estimates were computed from full-precision floats. On scenario estimates as large as
+2530.5 min, 12 significant digits is ±5e-9, so recomputing from the deposited CSVs reproduces
+the published values to roughly 6e-10 and no tighter — two of the five land one unit off in the
+twelfth digit. The script prints each deviation rather than hiding it behind a pass/fail, and
+bounds the check at 1e-8, which is the deposit's storage precision, not a tolerance for
+disagreement.
 
 **The bootstrap intervals are reproduced by rerunning a fixed-seed pipeline, not independently
 re-derived.** `r5_run_manifest.json` records the seed (20260730), the generator (PCG64), the
